@@ -9,13 +9,13 @@ It runs on [OpenClaw](https://github.com/openclaw/openclaw), an open-source AI a
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[My WhatsApp] -->|message| B{Is it my number?}
-    B -->|no| X[Blocked]
-    B -->|yes| C[OpenClaw on my laptop]
-    C <--> D[Claude API]
-    C -->|reply| A
-    E[Local dashboard] -->|owner settings and scheduled tasks| C
+flowchart TD
+    A[Message on WhatsApp] --> B{From my number?}
+    B -->|No| X[Blocked]
+    B -->|Yes| C[OpenClaw on my laptop]
+    S[Scheduled task set in the local dashboard] --> C
+    C <-->|asks the model| D[Claude API]
+    C --> R[Reply on WhatsApp]
 ```
 
 ## The decisions
